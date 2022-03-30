@@ -13,7 +13,6 @@ We also have a robust Continuous Integration pipeline in GitHub where you can ga
 SQLFluff defines the syntax it will used in dialect files (more on this later). If you look at the [`dialect_ansi.py`](https://github.com/sqlfluff/sqlfluff/blob/main/src/sqlfluff/dialects/dialect_ansi.py) file you will see it has syntax like this:
 
 ```py
-@ansi_dialect.segment()
 class SelectClauseSegment(BaseSegment):
     """A group of elements in a select target statement."""
 
@@ -45,7 +44,6 @@ For some statements a quick match is not needed, and so we can delve straight in
 Here's another statement, which only uses the `match_grammar` and doesn't have (or need!) an optional `parse_grammar`:
 
 ```py
-@ansi_dialect.segment()
 class JoinOnConditionSegment(BaseSegment):
     """The `ON` condition within a `JOIN` clause."""
 
@@ -348,6 +346,13 @@ To regenerate all the YAML files when you add or edit any test fixture SQL files
 
 ```
 tox -e generate-fixture-yml
+```
+
+You can also do the following to only generate for a particular dialect, or only for new and changed files, which is often quicker:
+
+```
+tox -e generate-fixture-yml --dialect postgres
+tox -e generate-fixture-yml --new-only
 ```
 
 It takes a few mins to run, and regenerates all the YAML files. You can then do a `git status` to see any differences.
