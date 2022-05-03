@@ -356,8 +356,8 @@ tox -e generate-fixture-yml
 You can also do the following to only generate for a particular dialect, or only for new and changed files, which is often quicker:
 
 ```
-tox -e generate-fixture-yml --dialect postgres
-tox -e generate-fixture-yml --new-only
+tox -e generate-fixture-yml -- --dialect postgres
+tox -e generate-fixture-yml -- --new-only
 ```
 
 It takes a few mins to run, and regenerates all the YAML files. You can then do a `git status` to see any differences.
