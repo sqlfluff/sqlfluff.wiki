@@ -191,12 +191,12 @@ After this your should visit your forked repo on GitHub and check you get a mess
 So, when you're ready to make your first changes, do the following:
 1. Resync your local copy to upstream as per above (unless you've just forked it, in which case you can skip this step)
 2. Make sure you are in the main branch - `git checkout main`
-3. Branch `main` to a new branch with a meaningful branch name. For example to work on an issue to add new Posgres Create Table you'd run this command - `git checkout -b postgres-create-tabe` (note the `-b` which means "create a new branch please").
+3. Branch `main` to a new branch with a meaningful branch name. For example to work on an issue to add new Posgres Create Table you'd run this command - `git checkout -b postgres-create-table` (note the `-b` which means "create a new branch please").
 4. Make your changes using your favourite code editor (I recommend [Visual Studio Code](https://code.visualstudio.com/) myself).
 5. If making code changes to the website then test them - follow instructions in [`src/CONTRIBUTING.md`](https://github.com/sqlfluff/sqlfluff/blob/main/CONTRIBUTING.md) to set up the environment and then use `tox -e generate-fixture-yml,cov-init,py38,cov-report,linting` to run most of the tests.
 6. Add any new files you added in this change that you want tracked in git - e.g. `git add text/fixtures/dialects/*.sql`. You also need to do this to re-add merge conflict files that you have resolved. You typically do not need to add other files that are already in the repo that you have changed, as Git will track those already.
 7. Commit your changes - `git commit -a`. This means “save all changes to Git (for tracked files)”. If you only want to commit some files, then `git add` just the files you want and then use `git commit` without the `-a` option. When you commit you need to add a message. Git will automatically open your default Git editor - usually `vi` which can take some getting used to but basically type your message and then type `Esc : w q !` to enter command mode (`Esc`), start a command (`:`) save your file (`w` for write) and quit (`q`) and force override any errors on save (`!`). See the next section for an alternative method if you're not comfortable with `vi`. And btw if you want to cancel the commit at this stage, remove any message you added and type `Esc q !` to quit without saving any changes and Git will see you didn’t add a message and cancel the commit.
-8. Push your committed changes to GitHub - `git push`
+8. Push your committed changes to GitHub - `git push`. If this is your first push of this branch to GitHub, then git will tell you you have to use a slightly different command: `git push --set-upstream origin postgres-create-table`
 9. If there are any changes already in GitHub (e.g. of other people are also working on this branch), then you will get and error and need to do a `git pull` to pull them down locally before you are able to push any more changes back up to GitHub.
 10. Repeat steps 4-9 as often as you want until you are happy to open a pull request to merge this back into SQLFluff code base.
 
@@ -268,7 +268,9 @@ git commit -m "Commit my changes for feature1"
 git commit -m "Commit some more changes for feature1"
 # Push changes to Github.com if you want to (always good to do this in case your computer dies!)
 git push
-...etc.
+# Note the first time you push a new branch you will need a slightly different push comment:
+# `git push --set-upstream origin feature1`
+# Helpfully, git will tell you this if you try using just `git push`.
 ```
 
 And then you want to take a break from `feature1`, in which case you should open a new branch - in most cases you want to branch from `main` again, and not from `feature1` branch so make sure you flip back to `main` again if this is the case. If working on a fork, you should also check your `main` is up to date first - see the [Resynching your main branch to upstream](#resyncing-your-main-branch-to-upstream) section above.
