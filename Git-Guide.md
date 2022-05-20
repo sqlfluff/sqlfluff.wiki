@@ -280,8 +280,11 @@ git status
 git checkout main
 git pull
 git checkout -b feature2
-# Make some changes and push
-git commit -m "Commit my changes for feature2"
+# Make some changes and push your new branch to GitHub
+git commit -m "Commit some changes for feature2"
+git push --set-upstream origin feature2
+# Make some more changes and push those too
+git commit -m "Commit more changes for feature2"
 git push
 ```
 
