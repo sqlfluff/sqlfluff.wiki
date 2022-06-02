@@ -88,7 +88,7 @@ Using these Grammar options, it's possible to build up complex structures to def
 
 A Segment is a piece if the syntax, which defines a type. This can be through on of the functions that creates a Segment (e.g. `NamedParser`, `SegmentGenerator`...etc.) or through a class.
 
-A Grammar is a section of syntax that can be used in a Segment. Typically these are created to avoid repeating the same code in multiple places, or to allow other dialects to override a specific part of a Segment without having to redefine the copy thing just to tweak one small part.
+A Grammar is a section of syntax that can be used in a Segment. Typically these are created to avoid repeating the same code in multiple places, or to allow other dialects to override a specific part of a Segment without having to redefine the whole thing just to tweak one small part.
 
 ### Dialects
 
