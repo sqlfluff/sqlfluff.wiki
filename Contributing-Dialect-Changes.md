@@ -88,7 +88,24 @@ Using these Grammar options, it's possible to build up complex structures to def
 
 A Segment is a piece if the syntax, which defines a type. This can be through on of the functions that creates a Segment (e.g. `NamedParser`, `SegmentGenerator`...etc.) or through a class.
 
-A Grammar is a section of syntax that can be used in a Segment. Typically these are created to avoid repeating the same code in multiple places, or to allow other dialects to override a specific part of a Segment without having to redefine the whole thing just to tweak one small part.
+A Grammar is a section of syntax that can be used in a Segment. Typically these are created to avoid repeating the same code in multiple places. Think of a Grammar as an alias for a piece of syntax to avoid you having to type out the same code again and again and again.
+
+The other good thing about Grammars is it allows other dialects to override a specific part of a Segment without having to redefine the whole thing just to tweak one small part. For example ansi defines this:
+
+```py
+NotOperatorGrammar=StringParser("NOT", KeywordSegment, type="keyword")
+```
+
+whereas mysql overrides this to:
+
+```py
+NotOperatorGrammar=OneOf(
+        StringParser("NOT", KeywordSegment, type="keyword"),
+        StringParser("!", CodeSegment, name="not_operator", type="not_operator"),
+    ),
+```
+
+This allows MySQL to use `!` in all the places that `NOT` was used (providing they use `NotOperatorGrammar` rather than hardcode the `NOT` keyword of course). This makes it much easier to customise syntax to a particular dialect without having to copy and paste (and maintain) nearly identical code multiple times just to add the extra `!` syntax that MySQL supports to mean `NOT`.
 
 ### Dialects
 
