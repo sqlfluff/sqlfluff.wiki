@@ -167,7 +167,7 @@ Also if editing the main ANSI dialect, and adding the the ANSI keyword list, the
 
 ## Example of contributing a syntax fix
 
-So that's a bit of theory but let's got through some actual examples of how to add to the SQLFluff code to address any issues you are seeing. In this I'm not going to explain about how to set up your Python development environment (see the [CONTRIBUTING.md](https://github.com/sqlfluff/sqlfluff/blob/main/CONTRIBUTING.md) file for that), nor how to manage Git (there's a number of resources on this and we use the standard Fork, and open an PR workflow).
+So that's a bit of theory but let's got through some actual examples of how to add to the SQLFluff code to address any issues you are seeing. In this I'm not going to explain about how to set up your Python development environment (see the [CONTRIBUTING.md](https://github.com/sqlfluff/sqlfluff/blob/main/CONTRIBUTING.md) file for that), nor how to manage Git (see our [Git Guide](https://github.com/sqlfluff/sqlfluff/wiki/Git-Guide) if new to that, and we use the standard “Fork, and then open a PR” workflow common to GitHub projects).
 
 So assuming you know how to set up Python environment, and commit via Git, how do you contribute a simple fix to a dialect for syntax you want SQLFluff to support?
 
@@ -453,7 +453,9 @@ In most cases running `black` on the python file(s) will correct any simple erro
 
 ## Submitting your change
 
-We use the standards GitHub workflow so simply fork the repo, clone it locally, make the change, push it to your fork, then open a pull request back to the original sqlfluff repo. The CI tests will run, and after 5-10mins should complete. If all green, then a maintainer will pick it up as soon as they can. Have a good, easy to understand, small PR with all the tests passing, makes it easier to review so more likely to be merged quickly.
+We use the standard GitHub workflow so simply fork the repo, clone it locally, make the change, push it to your fork, then open a pull request back to the original sqlfluff repo. There’s lots more info in our [Git Guide](https://github.com/sqlfluff/sqlfluff/wiki/Git-Guide) if you’re new to Git.
+
+Once you open the PR CI tests will run, and after 5-10mins should complete. If all green, then a maintainer will pick it up as soon as they can. Have a good, easy to understand, small PR with all the tests passing, makes it easier to review so more likely to be merged quickly.
 
 ## Questions
 
