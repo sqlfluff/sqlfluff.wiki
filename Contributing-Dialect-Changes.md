@@ -115,7 +115,7 @@ For this reason, SQLFluff allows creating _dialects_, which can have different g
 
 SQLFluff has all the dialects in the [`src/sqlfluff/dialects`](https://github.com/sqlfluff/sqlfluff/tree/main/src/sqlfluff/dialects) folder. The main dialect file (that every other dialect ultimately inherits from) is the [`dialect_ansi.py`](https://github.com/sqlfluff/sqlfluff/blob/main/src/sqlfluff/dialects/dialect_ansi.py) file.
 
-In SQLFluff, a dialect is basically a copy of the original ANSI dialect, which then adds or overrides parsing segments. If a dialect has the exact same `SELECT`, `FROM` and `WHERE` clauses as ANSI but a different `ORDER BY` syntax, then only the `ORDER BY` clause needs to overridden so the dialect file will be very small. For some of the other dialects where there's lots of differences (T-SQL!) you may be overriding a lot more.
+In SQLFluff, a dialect is basically a file which inherits everything from the original ANSI dialect, and then adds or overrides parsing segments. If a dialect has the exact same `SELECT`, `FROM` and `WHERE` clauses as ANSI but a different `ORDER BY` syntax, then only the `ORDER BY` clause needs to overridden so the dialect file will be very small. For some of the other dialects where there's lots of differences (T-SQL!) you may be overriding a lot more.
 
 ### Lexing
 
