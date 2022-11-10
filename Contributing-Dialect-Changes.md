@@ -80,7 +80,7 @@ Some of the keywords have extra params you can give them, the most commonly used
         Ref("WhereClauseSegment", optional=True),
     )
 ```
-You can see the `WHERE` clause it optional (many's a head has been shaken because of deletes without `WHERE` clauses I'm sure, but that's what SQL syntax allows!).
+You can see the `WHERE` clause is optional (many's a head has been shaken because of deletes without `WHERE` clauses I'm sure, but that's what SQL syntax allows!).
 
 Using these Grammar options, it's possible to build up complex structures to define SQL syntax.
 
