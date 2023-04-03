@@ -80,6 +80,7 @@ Some of the keywords have extra params you can give them, the most commonly used
         Ref("WhereClauseSegment", optional=True),
     )
 ```
+
 You can see the `WHERE` clause is optional (many's a head has been shaken because of deletes without `WHERE` clauses I'm sure, but that's what SQL syntax allows!).
 
 Using these Grammar options, it's possible to build up complex structures to define SQL syntax.
@@ -151,19 +152,17 @@ bigquery_dialect.insert_lexer_matchers(
 
 Note the `before="equals"` which means we tell the lexer the order of preference to try to match this symbol. For example if we'd defined an `at_sign` lexing rule for other, standalone `@` usage, then we'd want this to be considered first, and only fall back to that if we couldn't match this.
 
-
 ### Keywords
 
 Most dialects have a keywords file, listing all the keywords. Some dialects just inherit the ANSI keywords and then add or remove keywords from that. Not quite as accurate as managing the actual keywords, but a lot quicker and easier to manage usually!
 
 Keywords are separated into RESERVED and UNRESERVED lists. RESERVED keywords have extra restrictions meaning they cannot be used as identifiers. If using a keyword in grammar (e.g. `"SELECT"`), then it needs to be in one of the Keywords lists so you may have to add it or you might see error's like this (showing `"NAN"` has not been added as a Keyword in this dialect):
 
-```
+```bash
 RuntimeError: Grammar refers to 'NanKeywordSegment' which was not found in the redshift dialect
 ```
 
 Also if editing the main ANSI dialect, and adding the the ANSI keyword list, then take care to consider if it needs added to the other dialects if they will inherit this syntax - usually yes unless explicitly overridden in those dialects.
-
 
 ## Example of contributing a syntax fix
 
@@ -181,7 +180,8 @@ CREATE OR REPLACE FUNCTION public.postgres_setof_test()
 ```
 
 and instead returned this message:
-```
+
+```bash
 Found unparsable section: 'CREATE OR REPLACE FUNCTION crw_public.po...'
 ```
 
@@ -279,7 +279,7 @@ select 1 from group
 
 And threw this error:
 
-```
+```bash
 ==== parsing violations ====
 L:   1 | P:  10 |  PRS | Line 1, Position 10: Found unparsable section: 'from'
 L:   1 | P:  14 |  PRS | Line 1, Position 14: Found unparsable section: ' group'
@@ -287,7 +287,7 @@ L:   1 | P:  14 |  PRS | Line 1, Position 14: Found unparsable section: ' group'
 
 The reporter had also helpfully included the parse tree (produced by `sqlfluff parse`):
 
-```
+```bash
 [L:  1, P:  1]      |file:
 [L:  1, P:  1]      |    statement:
 [L:  1, P:  1]      |        select_statement:
@@ -349,6 +349,7 @@ You can see we simply replaced the `"GROUP"` by a `Sequence("GROUP", "BY")` so i
 So you've made your fix, you've tested it fixed the original problem so just submit that change, and all is good now?
 
 Well, no. You want to do two further things:
+
 - Test your change hasn't broken anything else. To do that you run the test suite.
 - Add a test case, so others can check this in future.
 
@@ -366,13 +367,13 @@ In addition to the SQL files, we have auto-generated YAML counterparts for them.
 
 To regenerate all the YAML files when you add or edit any test fixture SQL files run the following command:
 
-```
+```bash
 tox -e generate-fixture-yml
 ```
 
 You can also do the following to only generate for a particular dialect, or only for new and changed files, which is often quicker:
 
-```
+```bash
 tox -e generate-fixture-yml -- --dialect postgres
 tox -e generate-fixture-yml -- --new-only
 ```
@@ -394,7 +395,7 @@ The `dialects_test` is parametrized to automatically pick all files under `test/
 For example if you're adding or modifying `dialects/hive/select_interval.sql`, you can test that with:
 
 ```bash
-tox -e py38 -- -s test/dialects/dialects_test.py -k hive-select_interval.sql]
+tox -e py38 -- -s test/dialects/dialects_test.py -k hive-select_interval.sql
 ```
 
 The `-s` flag for pytest enables printing of post-parse structure, which allows you to quickly check that each query element is typed correctly. Same can be seen in the generated fixture YAML file.
@@ -402,15 +403,21 @@ The `-s` flag for pytest enables printing of post-parse structure, which allows 
 To run it a bit faster, you can invoke `pytest` directly (requires that you have activated the project venv):
 
 ```bash
-pytest -s test/dialects/dialects_test.py -k hive-select_interval.sql]
+pytest -s test/dialects/dialects_test.py -k hive-select_interval.sql
 ```
 
 #### Running all dialect tests
 
-The followings run just the dialect tests, for all dialects:
+The following command runs just the dialect tests, for *all* dialects:
 
 ```bash
 tox -e py38 -- test/dialects/dialects_test.py
+```
+
+The following command runs just the dialect tests, for *a specific* dialect:
+
+```bash
+tox -e py38 -- test/dialects/dialects_test.py -k ansi
 ```
 
 Or, if making a dialect change to fix a rule that is incorrectly flagging, you can just run the tests for that one rule, for example to run the L048 tests:
@@ -460,6 +467,3 @@ Once you open the PR CI tests will run, and after 5-10mins should complete. If a
 ## Questions
 
 Feel free to open up any issues on GitHub, or join the [Slack channel](https://join.slack.com/t/sqlfluff/shared_invite/zt-o1f4x0e8-pZzarAIlQmKj_6ZwD16w0g) for any quick questions to the community/maintainers.
-
-
-
