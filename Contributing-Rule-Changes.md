@@ -14,3 +14,7 @@ pytest test/rules/yaml_test_cases_test.py -vv
 ```shell
 pytest -vv "test/rules/yaml_test_cases_test.py" --rule_id=AL01
 ```
+or
+```shell
+pytest .\test\rules\ -k RF01 -vv
+```
