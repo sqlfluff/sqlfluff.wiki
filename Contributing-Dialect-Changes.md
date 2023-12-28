@@ -576,7 +576,7 @@ Observing this, we can make a few observations.  The most glaring are that:
 - Only numeric literals are accepted!  No expressions.  Clearly, that's the source of the issue that the person reported.
 - But while we are here, notice another problem we can fix: when a `SliceSegment` (a `:`) is present, you're forced to include a numeric literal either before or after the SliceSegment.  You can't have `[:]`, even though that's valid SQL that PG can parse.
 
-At this point, it's a simple matter of simplifying & rewriting the grammar to fix these shortcomings and better align it with the bison grammar, which was done in PR #4748.
+At this point, it's a simple matter of simplifying & rewriting the grammar to fix these shortcomings and better align it with the bison grammar, which was done in [PR #4748](https://github.com/sqlfluff/sqlfluff/pull/4748/files).
 
 ## Testing your changes
 
