@@ -56,7 +56,7 @@ class JoinOnConditionSegment(BaseSegment):
     )
 ```
 
-You will have noticed that a segment can refer to another segment, and that is a good way of splitting up a complex SQL expression into its component parts to manage and handle them separately.
+You may have noticed that a segment can refer to another segment, and that is a good way of splitting up a complex SQL expression into its component parts to manage and handle them separately.
 
 ### Segment grammar options
 
@@ -87,7 +87,7 @@ Using these Grammar options, it's possible to build up complex structures to def
 
 ### Segments and Grammars
 
-A Segment is a piece of the syntax which defines a type. This can be through on of the functions that creates a Segment (e.g. `NamedParser`, `SegmentGenerator`...etc.) or through a class.
+A Segment is a piece of the syntax which defines a `type` (which can be useful to reference later in rules or parse trees). This can be through one of the functions that creates a Segment (e.g. `NamedParser`, `SegmentGenerator`...etc.) or through a class.
 
 A Grammar is a section of syntax that can be used in a Segment. Typically these are created to avoid repeating the same code in multiple places. Think of a Grammar as an alias for a piece of syntax to avoid you having to type out the same code again and again and again.
 
@@ -139,7 +139,7 @@ For simple grammar addition, you won't need to to touch the lexing definitions a
 
 Lexing happens in order. So it starts reading the SQL from the start, until it has the longest lexing match, then it chomps that up, files it away as a symbol to deal with later in the parsing, and starts again with the remaining text. So if you have `SELECT * FROM table WHERE col1 = 12345` it will not break that up into `S`, `E`, `L`...etc., but instead into `SELECT`, `*`, `FROM`, `table`...etc.
 
-An example of where we had to override lexing, is in BigQuery we have parameterised variables which are of the form `@variable_name`. The ANSI lexer doesn't recognise the `@` sign, so you could add a lexer for that. But a better solution, since you don't need to know two parts (`@` and `variable_name`) is to just tell the lexer to go ahead and parse the whole thing into one big symbol, that we will then use later in the parser:
+An example of where we had to override lexing, is in BigQuery we have parameterised variables which are of the form `@variable_name`. The ANSI lexer doesn't recognise the `@` sign, so you could add a grammar or segment for that. But a better solution, since you don't need to know two parts (`@` and `variable_name`) is to just tell the lexer to go ahead and parse the whole thing into one big symbol, that we will then use later in the parser:
 
 ```py
 bigquery_dialect.insert_lexer_matchers(
