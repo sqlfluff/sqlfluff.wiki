@@ -201,9 +201,9 @@ Simply Googling for "pg <statement>" will often bring up the documentation for a
 
 ## Example of contributing a syntax fix
 
-So that's a bit of theory but let's got through some actual examples of how to add to the SQLFluff code to address any issues you are seeing. In this I'm not going to explain about how to set up your Python development environment (see the [CONTRIBUTING.md](https://github.com/sqlfluff/sqlfluff/blob/main/CONTRIBUTING.md) file for that), nor how to manage Git (see our [Git Guide](https://github.com/sqlfluff/sqlfluff/wiki/Git-Guide) if new to that, and we use the standard “Fork, and then open a PR” workflow common to GitHub projects).
+So that's a bit of theory but let's go through some actual examples of how to add to the SQLFluff code to address any issues you are seeing. In this I'm not going to explain about how to set up your Python development environment (see the [CONTRIBUTING.md](https://github.com/sqlfluff/sqlfluff/blob/main/CONTRIBUTING.md) file for that), nor how to manage Git (see our [Git Guide](https://github.com/sqlfluff/sqlfluff/wiki/Git-Guide) if new to that, and we use the standard “Fork, and then open a PR” workflow common to GitHub projects).
 
-So assuming you know how to set up Python environment, and commit via Git, how do you contribute a simple fix to a dialect for syntax you want SQLFluff to support?
+So assuming you know (or are willing to follow above guides to find out!) how to set up Python environment, and commit via Git, how do you contribute a simple fix to a dialect for syntax you want SQLFluff to support?
 
 ### Example 1
 
